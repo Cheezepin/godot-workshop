@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfafjspa450kp"]
+
+[ext_resource type="Script" uid="uid://tc2sk7bfb3s" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://c3m25j3k31n82" path="res://sprites/BG.png" id="1_yqeox"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjb58")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -99.0
+offset_top = -137.0
+offset_right = 901.0
+offset_bottom = 613.0
+scale = Vector2(1.2757559, 1.2757559)
+texture = ExtResource("1_yqeox")
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 40.0
+offset_right = 938.57104
+offset_bottom = 210.87909
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 96
+theme_override_font_sizes/italics_font_size = 86
+bbcode_enabled = true
+text = "[i]My Godot Game[/i]"
+
+[node name="StartGameButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 247.0
+offset_right = 871.0
+offset_bottom = 412.0
+theme_override_font_sizes/font_size = 64
+text = "Start Game"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 453.0
+offset_right = 871.0
+offset_bottom = 618.0
+theme_override_font_sizes/font_size = 64
+text = "Quit"
+
+[connection signal="pressed" from="StartGameButton" to="." method="startGame"]
+[connection signal="pressed" from="QuitButton" to="." method="quitGame"]

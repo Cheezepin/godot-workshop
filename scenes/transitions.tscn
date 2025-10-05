@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://badpx2wfr30aq"]
+
+[ext_resource type="Script" uid="uid://dj4uvu3x73rff" path="res://scripts/transitions.gd" id="1_j06rq"]
+[ext_resource type="Shader" uid="uid://ub0sghmeb4ai" path="res://materials/slide_transition.gdshader" id="1_shpo3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j06rq"]
+shader = ExtResource("1_shpo3")
+shader_parameter/value = 0.0
+
+[node name="Transitions" type="CanvasLayer" node_paths=PackedStringArray("rect")]
+layer = 5
+script = ExtResource("1_j06rq")
+speed = 3.0
+rect = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_j06rq")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
